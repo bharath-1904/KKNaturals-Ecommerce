@@ -1,0 +1,108 @@
+/* ─── Checkout Steps ─────────────────────── */
+.checkout-steps { display: flex; align-items: center; gap: 0; margin-bottom: 28px; }
+.checkout-step { display: flex; align-items: center; gap: 8px; flex: 1; }
+.checkout-step:not(:last-child)::after {
+  content: ''; flex: 1; height: 2.5px;
+  background: #E2E8F8; margin: 0 8px; border-radius: 4px;
+}
+.checkout-step.active:not(:last-child)::after {
+  background: #50C878;
+}
+.step-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #E2E8F8; color: #8E9AAB;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.checkout-step.active .step-num {
+  background: #50C878;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(36,17,74,0.4);
+}
+.checkout-step span { font-size: 12px; font-weight: 600; color: #8E9AAB; white-space: nowrap; }
+.checkout-step.active span { color: #50C878; font-weight: 700; }
+
+/* Layout */
+.checkout-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+.checkout-main { display: flex; flex-direction: column; gap: 0; }
+
+.checkout-section {
+  background: #fff; border-radius: 20px; padding: 24px;
+  box-shadow: 0 3px 16px rgba(36,17,74,0.09);
+  border: 1.5px solid rgba(36,17,74,0.08);
+  margin-bottom: 16px;
+}
+.checkout-section h3 {
+  font-size: 16px; font-weight: 800; margin-bottom: 18px;
+  background: #50C878;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* Address cards */
+.address-card {
+  display: flex; gap: 12px; padding: 14px;
+  border: 1.5px solid #E2E8F8; border-radius: 14px;
+  cursor: pointer; margin-bottom: 10px;
+  transition: all 0.2s;
+}
+.address-card:hover { border-color: rgba(36,17,74,0.3); }
+.address-card.selected {
+  border-color: #50C878;
+  background: linear-gradient(135deg,#F0F2FF,#FFF0F5);
+  box-shadow: 0 2px 10px rgba(36,17,74,0.12);
+}
+.addr-radio { font-size: 16px; flex-shrink: 0; }
+.address-card strong { font-size: 13px; display: block; margin-bottom: 3px; color: #1A1D2E; }
+.address-card p { font-size: 12px; color: #8E9AAB; margin: 1px 0; }
+
+.add-address-form { margin-top: 12px; }
+.add-address-form summary {
+  cursor: pointer; font-size: 13px; font-weight: 700; color: #50C878;
+  margin-bottom: 12px; list-style: none;
+}
+.add-address-form form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+/* Payment options */
+.payment-options { display: flex; flex-direction: column; gap: 10px; }
+.payment-option {
+  display: flex; align-items: center; gap: 14px; padding: 14px;
+  border: 1.5px solid #E2E8F8; border-radius: 14px;
+  cursor: pointer; transition: all 0.2s;
+}
+.payment-option:hover { border-color: rgba(36,17,74,0.3); }
+.payment-option.selected {
+  border-color: #50C878;
+  background: linear-gradient(135deg,#F0F2FF,#FFF0F5);
+  box-shadow: 0 2px 10px rgba(36,17,74,0.12);
+}
+.pay-icon { font-size: 26px; flex-shrink: 0; }
+.payment-option > div:nth-child(2) { flex: 1; }
+.payment-option strong { font-size: 13px; display: block; color: #1A1D2E; }
+.payment-option p { font-size: 11px; color: #8E9AAB; margin: 0; }
+.pay-radio { font-size: 16px; }
+
+.review-item-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid #F0F2FF; font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .add-address-form form { grid-template-columns: 1fr; }
+  .checkout-steps span { display: none; }
+}
+
+/* ─── RESPONSIVE — CHECKOUT ─────────────── */
+@media (max-width: 480px) {
+  .checkout-steps { overflow-x: auto; padding-bottom: 4px; }
+  .checkout-step { min-width: 60px; }
+  .step-num { width: 26px; height: 26px; font-size: 11px; }
+  .checkout-section { padding: 14px; border-radius: 14px; }
+  .checkout-section h3 { font-size: 13px; }
+  .address-card { padding: 10px; }
+  .address-card strong { font-size: 12px; }
+  .payment-option { padding: 10px; }
+  .payment-option strong { font-size: 12px; }
+  .pay-icon { font-size: 22px; }
+}

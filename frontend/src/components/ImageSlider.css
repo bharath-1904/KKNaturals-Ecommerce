@@ -1,0 +1,159 @@
+/* ──────────────────────────────────────────
+   Image Slider — Full-width homepage carousel
+────────────────────────────────────────── */
+
+.img-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background: #1a1a2e;
+  user-select: none;
+}
+
+/* Track: all slides side-by-side */
+.img-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+}
+
+/* Individual slide */
+.img-slide {
+  min-width: 100%;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .img-slide { height: 220px; }
+}
+
+.img-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+  filter: none;
+}
+
+.img-slide:hover .img-slide-img {
+  transform: scale(1.015);
+}
+
+/* Text overlay */
+.img-slide-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 48px 36px;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
+}
+
+.img-slide-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.img-slide-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.88);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .img-slide-overlay { padding: 20px 20px 18px; }
+  .img-slide-title   { font-size: 20px; }
+  .img-slide-sub     { font-size: 13px; }
+}
+
+/* ── Arrows ─────────────────────────────── */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.slider-arrow:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slider-arrow-left  { left: 16px; }
+.slider-arrow-right { right: 16px; }
+
+/* ── Dots ────────────────────────────────── */
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s;
+}
+
+.slider-dot.active {
+  background: #fff;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ── Progress bar ───────────────────────── */
+.slider-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  z-index: 10;
+}
+
+.slider-progress-bar {
+  height: 100%;
+  background: #fff;
+  width: 0;
+  animation: sliderProgressAnim linear forwards;
+}
+
+@keyframes sliderProgressAnim {
+  from { width: 0; }
+  to   { width: 100%; }
+}
