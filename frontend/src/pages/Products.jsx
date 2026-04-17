@@ -21,17 +21,20 @@ export default function Products() {
   const maxPrice  = searchParams.get('maxPrice') || '';
 
   useEffect(() => {
-    categoryAPI.getAll().then(res => setCategories(res.data.categories));
+    categoryAPI.getAll()
+      .then(res => setCategories(res.data?.categories || []))
+      .catch(err => console.error('Category Fetch Error:', err));
   }, []);
 
   useEffect(() => {
     setLoading(true);
     productAPI.getAll({ category, search, sort, minPrice, maxPrice, page, limit: 12 })
       .then(res => {
-        setProducts(res.data.products);
-        setTotal(res.data.total);
-        setPages(res.data.pages);
+        setProducts(res.data?.products || []);
+        setTotal(res.data?.total || 0);
+        setPages(res.data?.pages || 1);
       })
+      .catch(err => console.error('Product Fetch Error:', err))
       .finally(() => setLoading(false));
   }, [category, search, sort, minPrice, maxPrice, page]);
 

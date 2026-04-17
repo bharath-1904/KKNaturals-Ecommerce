@@ -28,10 +28,12 @@ export default function Home() {
       heroAPI.get(),
       bannerAPI.getActive(),
     ]).then(([pRes, cRes, hRes, bRes]) => {
-      setProducts(pRes.data.products);
-      setCategories(cRes.data.categories);
-      setHero(hRes.data.settings || {});
-      setBanners(bRes.data.banners || []);
+      setProducts(pRes.data?.products || []);
+      setCategories(cRes.data?.categories || []);
+      setHero(hRes.data?.settings || {});
+      setBanners(bRes.data?.banners || []);
+    }).catch(err => {
+      console.error('API Error:', err);
     }).finally(() => setLoading(false));
   }, []);
 
@@ -127,7 +129,7 @@ export default function Home() {
           <Link to="/products" className="section-link">See all →</Link>
         </div>
         <div className="categories-grid">
-          {categories.slice(0, 8).map((cat, idx) => (
+          {(categories || []).slice(0, 8).map((cat, idx) => (
             <Link
               key={cat.id}
               to={`/products?category=${cat.id}`}
